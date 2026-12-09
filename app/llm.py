@@ -26,7 +26,7 @@ load_dotenv()  # reads your .env file into environment variables
 
 MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
 REASONING_EFFORT = os.getenv("OPENAI_REASONING_EFFORT", "").strip()
-MAX_OUTPUT_TOKENS = 1200
+MAX_OUTPUT_TOKENS = 8000
 
 T = TypeVar("T", bound=BaseModel)
 _client: AsyncOpenAI | None = None
@@ -37,7 +37,9 @@ def get_client() -> AsyncOpenAI:
     global _client
     if _client is None:
         if not os.getenv("OPENAI_API_KEY"):
-            raise RuntimeError("OPENAI_API_KEY is missing. Copy .env.example to .env and add your key.")
+            raise RuntimeError(
+                "OPENAI_API_KEY is missing. Copy .env.example to .env and add your key."
+            )
         _client = AsyncOpenAI()  # reads OPENAI_API_KEY from the environment
     return _client
 
