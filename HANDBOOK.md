@@ -146,7 +146,7 @@ Each one should print a version number. If one says "not found" or "not recogniz
 
 ### 2.1 Make your own copy on GitHub
 
-1. Open the starter project: https://github.com/NTUWIT/halcyon-data-agent
+1. Sign in to GitHub, then open the starter project: https://github.com/NTUWIT/halcyon-data-agent
 2. Click the green **Use this template** button, then **Create a new repository**.
 3. Name it `halcyon-data-agent`, choose **Public**, and click **Create repository**.
 4. On your new page, click the green **Code** button and copy the link that starts with `https://`.
