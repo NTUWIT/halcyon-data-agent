@@ -27,15 +27,16 @@ Questions: type them in the call chat at any time. After the session, email **nt
 - A laptop (Mac or Windows) and an internet connection.
 - A **ChatGPT account**, to sign in to Codex. Sign up at https://chatgpt.com
 - A **GitHub account**, to save your project online. Sign up at https://github.com/signup
-- An **OpenAI API key**. This is a secret password that lets your agent use the free workshop credits.
-  1. Go to https://platform.openai.com and sign in.
-  2. At the top left, choose the organisation you gave us when you registered. The credits are there.
-  3. Go to https://platform.openai.com/api-keys and click **Create new secret key**.
-  4. Copy the key and keep it somewhere private. You will need it in step 2.4.
+- An **OpenRouter API key**. This is a secret password that lets your agent talk to the AI model.
+  OpenRouter is one website that gives you access to many AI models, including OpenAI's.
+  1. Go to https://openrouter.ai and sign in (you can use your Google or GitHub account).
+  2. Go to https://openrouter.ai/settings/keys and click **Create API Key**. Give it any name.
+  3. Copy the key (it starts with `sk-or-`) and keep it somewhere private. You will need it in step 2.4.
+
+> ℹ️ The credits on your ChatGPT account are for Codex. They do not work for the agent's API calls,
+> which is why the agent uses an OpenRouter key.
 
 > 🔐 **Never share your API key.** Not in the chat, not in a screenshot, not on GitHub.
-> If you did not receive credits, they can no longer be claimed. You can use your own paid OpenAI account,
-> or watch today and finish later.
 
 ---
 
@@ -48,6 +49,7 @@ We will do this together, step by step. If you can, do it before the session.
 VS Code is the app where you will see and edit the project.
 
 1. Download it from https://code.visualstudio.com and install it like any other app.
+   On Mac, drag **Visual Studio Code** into your **Applications** folder.
 2. Open VS Code.
 3. In the top menu, click **Terminal → New Terminal**. A panel opens at the bottom. This is the **terminal**:
    a place to type commands. You will paste every command in this manual there.
@@ -62,6 +64,7 @@ Run these one at a time, in order. Wait for each to finish before the next.
 **Mac**
 
 1. Install Git. Click **Install** in the window that pops up, and wait for it to finish.
+   (If it says the tools are *already installed*, that's fine. Go to step 2.)
    ```bash
    xcode-select --install
    ```
@@ -69,7 +72,7 @@ Run these one at a time, in order. Wait for each to finish before the next.
    ```bash
    curl -LsSf https://astral.sh/uv/install.sh | sh
    ```
-3. Close VS Code completely, open it again, and open a new terminal.
+3. Quit VS Code fully with `Cmd + Q`, open it again, and open a new terminal.
 4. Install Python.
    ```bash
    uv python install 3.13
@@ -81,47 +84,60 @@ Run these one at a time, in order. Wait for each to finish before the next.
 
 **Windows** (the VS Code terminal on Windows is called PowerShell)
 
+If a window asks *"Do you want to allow this app to make changes?"*, click **Yes**.
+
 1. Install Git.
-   ```bash
-   winget install --id Git.Git -e
+   ```powershell
+   winget install --id Git.Git -e --accept-source-agreements --accept-package-agreements
    ```
 2. Install uv, which installs Python for you.
-   ```bash
+   ```powershell
    powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
    ```
-3. Close VS Code completely, open it again, and open a new terminal.
+3. Close VS Code, open it again, and open a new terminal.
 4. Install Python.
-   ```bash
+   ```powershell
    uv python install 3.13
    ```
 5. Install Codex.
-   ```bash
+   ```powershell
    powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"
    ```
 
 ### 1.3 Sign in
 
-Close VS Code again, open it, and open a new terminal. Then run these, one at a time.
-Put your own name and the email you use on GitHub inside the quotes.
+Close VS Code again (on Mac, `Cmd + Q`), open it, and open a new terminal. Then:
 
-```bash
-git config --global user.name "Your Name"
-git config --global user.email "you@example.com"
-codex
-```
-
-When Codex opens, choose **Sign in with ChatGPT** and finish signing in in your browser. Then type `/exit`
-and press Enter.
+1. Tell Git your name. Put your own name inside the quotes.
+   ```bash
+   git config --global user.name "Your Name"
+   ```
+2. Tell Git your email. Use the email of your GitHub account.
+   ```bash
+   git config --global user.email "you@example.com"
+   ```
+3. Start Codex.
+   ```bash
+   codex
+   ```
+4. Choose **Sign in with ChatGPT** and finish signing in in your browser.
+5. Back in the terminal, type `/exit` and press Enter.
 
 ### 1.4 Check
 
+Run these one at a time.
+
 ```bash
 git --version
+```
+```bash
 uv --version
+```
+```bash
 codex --version
 ```
 
-Each line should print a version number. If one says "not found" or "not recognized", see
+Each one should print a version number. If one says "not found" or "not recognized", see
 [section 6](#6-if-something-goes-wrong).
 
 ---
@@ -130,7 +146,7 @@ Each line should print a version number. If one says "not found" or "not recogni
 
 ### 2.1 Make your own copy on GitHub
 
-1. Open the starter project: `https://github.com/<WORKSHOP_ORG>/halcyon-data-agent`
+1. Open the starter project: https://github.com/NTUWIT/halcyon-data-agent
 2. Click the green **Use this template** button, then **Create a new repository**.
 3. Name it `halcyon-data-agent`, choose **Public**, and click **Create repository**.
 4. On your new page, click the green **Code** button and copy the link that starts with `https://`.
@@ -143,13 +159,17 @@ In the VS Code terminal, run these one at a time. Replace `<your link>` with the
 
 ```bash
 cd ~/Documents
+```
+```bash
 git clone <your link>
 ```
 
 **Windows**
 
-```bash
-cd ~\Documents
+```powershell
+cd ([Environment]::GetFolderPath("MyDocuments"))
+```
+```powershell
 git clone <your link>
 ```
 
@@ -170,17 +190,21 @@ Run these one at a time:
 
 ```bash
 uv sync
+```
+```bash
 cp .env.example .env
 ```
 
 **Windows**
 
-```bash
+```powershell
 uv sync
+```
+```powershell
 copy .env.example .env
 ```
 
-Now, on the left, click the file called **.env**. Replace `sk-replace-me` with your API key. Save with
+Now, on the left, click the file called **.env**. Replace `sk-or-replace-me` with your OpenRouter key. Save with
 `Cmd + S` (Mac) or `Ctrl + S` (Windows).
 
 > 🚨 **The `.env` file holds your key. It must never go on GitHub.** The project is already set up to keep it
@@ -289,7 +313,6 @@ You do not need to read the code. This is just a map.
    codex
    ```
 3. When it asks whether you trust this folder, choose **Yes**.
-4. Type `/hooks` and press Enter. Trust the workshop hook. (It stops Codex from reading your key.)
 
 ### 4.2 How every stage works
 
@@ -399,9 +422,11 @@ It checks that your key is not going to GitHub. Fix anything it reports.
 
 1. Open your project page: `https://github.com/<your-username>/halcyon-data-agent`
 2. Make sure you can see `CODE_GUIDE.md`, and that there is **no file called `.env`**.
-3. Copy the page link and paste it into the submission form: **<SUBMISSION_FORM_LINK>**
+3. Copy the page link and paste it into the submission form: **https://forms.cloud.microsoft/r/zPg5h8FZQZ**
 
-> If your key ever ends up on GitHub, delete it straight away at https://platform.openai.com/api-keys
+   <img src="submission-qr.png" alt="QR code for the submission form" width="200">
+
+> If your key ever ends up on GitHub, delete it straight away at https://openrouter.ai/settings/keys
 > and create a new one.
 
 ---
@@ -410,10 +435,12 @@ It checks that your key is not going to GitHub. Fix anything it reports.
 
 | Problem | Fix |
 |---|---|
-| "not found" or "not recognized" after installing | Close VS Code completely and open it again. On Windows, restart the laptop. |
-| The chat page says `OPENAI_API_KEY is missing` | Check `.env` has your key and is saved. Stop the chat page with `Ctrl + C` and run the start command again. |
-| The chat page says `401` or `insufficient_quota` | Your key is wrong, or it was made in an organisation without credits. Make a new key with the right organisation selected (section 0). |
-| The chat page says `model not found` | In `.env`, the line must be exactly `OPENAI_MODEL=gpt-6-luna`. Restart the chat page. |
+| "not found" or "not recognized" after installing | Quit VS Code fully (`Cmd + Q` on Mac) and open it again. On Windows, restart the laptop. |
+| The chat page says `OPENROUTER_API_KEY is missing` | Check `.env` has your key and is saved. Stop the chat page with `Ctrl + C` and run the start command again. |
+| The chat page says `401` | Your key is wrong. Make a new one at https://openrouter.ai/settings/keys and put it in `.env`. |
+| The chat page says `429` or `rate limit` | Free models have a daily limit. Wait a minute and try again, or try again tomorrow. |
+| The chat page says `No endpoints found matching your data policy` | Go to https://openrouter.ai/settings/privacy and turn on the setting that allows free models. Then try again. |
+| The chat page says `model not found` | In `.env`, the line must be exactly `OPENROUTER_MODEL=meta/muse-ember-1.1:free`. Restart the chat page. |
 | `Address already in use` | The chat page is already running in another terminal. Use that one. |
 | Codex changed lots of files you did not expect | Run `git restore .` in the terminal, then paste the stage prompt again. |
 | A Codex test keeps failing | Tell Codex: *The stage test still fails. Read the error and fix it.* |

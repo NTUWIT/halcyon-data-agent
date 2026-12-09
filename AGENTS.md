@@ -39,7 +39,7 @@ outside the stage's listed files, even if you think it would help.
 | Interface | `app/static/index.html` | Chat UI. Shows answer, plan, tools called, judge verdict |
 | API | `app/main.py` | FastAPI server: `/`, `/api/health`, `/api/chat` |
 | Orchestration | `app/graph.py` | The graph: plan -> act (ReAct loop) -> judge -> answer |
-| Reasoning | `app/llm.py` | The only file that calls the OpenAI Responses API |
+| Reasoning | `app/llm.py` | The only file that calls the model (via OpenRouter) |
 | Tools | `app/tools.py` | Functions the agent can call, plus their JSON schemas |
 | Model | `app/predict.py` | Hugging Face sentiment model, with an offline fallback |
 | Contracts | `app/schemas.py` | Every Pydantic model: tool args, plan, verdict, agent state |

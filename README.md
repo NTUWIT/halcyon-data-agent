@@ -13,12 +13,12 @@ Built in the **NTU Women in Tech × OpenAI Agentic AI Workshop** (online, Thursd
 
 ## ⚠️ Read this before anything else: your `.env` file is secret
 
-Your `.env` file holds your OpenAI API key. Anyone who has that key can spend your credits.
+Your `.env` file holds your OpenRouter API key. Anyone who has that key can use your account.
 
 - `.env` is listed in `.gitignore`, so Git will not upload it. **Do not remove that line.**
 - Never run `git add -f .env`, never paste your key into a prompt, an issue, Discord or a screenshot.
 - Only `.env.example` (which has no real keys) belongs on GitHub.
-- If a key ever reaches GitHub, **revoke it immediately** at https://platform.openai.com/api-keys and make a new one. Deleting the file afterwards is not enough: Git history keeps it.
+- If a key ever reaches GitHub, **revoke it immediately** at https://openrouter.ai/settings/keys and make a new one. Deleting the file afterwards is not enough: Git history keeps it.
 
 ---
 
@@ -26,7 +26,7 @@ Your `.env` file holds your OpenAI API key. Anyone who has that key can spend yo
 
 You need: [VS Code](https://code.visualstudio.com), [Python 3.11+](https://www.python.org/downloads/),
 [uv](https://docs.astral.sh/uv/), [Git](https://git-scm.com/), a ChatGPT account for the Codex CLI,
-an OpenAI API key (workshop participants receive free credits), and optionally a free
+a free [OpenRouter](https://openrouter.ai) API key, and optionally a free
 [Hugging Face token](https://huggingface.co/settings/tokens). HANDBOOK.md section 1 has step-by-step
 installation for Mac and Windows.
 
@@ -65,7 +65,7 @@ halcyon-data-agent/
 ├── app/
 │   ├── main.py               FastAPI server and endpoints
 │   ├── graph.py              the agent: plan -> act -> judge -> answer
-│   ├── llm.py                every OpenAI API call lives here
+│   ├── llm.py                every model call (via OpenRouter) lives here
 │   ├── tools.py              the tools the agent can call
 │   ├── predict.py            Hugging Face sentiment model
 │   ├── schemas.py            Pydantic models for all data shapes
